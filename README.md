@@ -51,4 +51,4 @@ cargo build --release
 
 ## License
 
-DIW source in this repository — use and modify as you like. Do not copy GPL reference projects wholesale into this tree.
+MIT — see [LICENSE](LICENSE).
