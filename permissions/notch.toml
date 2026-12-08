@@ -1,0 +1,17 @@
+[[permission]]
+identifier = "notch-commands"
+description = "Commands the notch window can call"
+commands.allow = [
+  "media_action",
+  "seek_media",
+  "fit_notch",
+  "clips",
+  "copy_clip",
+  "dismiss_clip",
+  "clear_clips",
+  "battery",
+  "stay_awake",
+  "volume",
+  "set_volume",
+  "search_lyrics",
+]

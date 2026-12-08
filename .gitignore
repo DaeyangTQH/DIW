@@ -1,0 +1,17 @@
+/target
+/dist
+/.env
+/.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+credentials.json
+**/secrets/**
+.DS_Store
+Thumbs.db
+*.log
+
+# Local reference checkouts (not part of the app)
+/_ref/

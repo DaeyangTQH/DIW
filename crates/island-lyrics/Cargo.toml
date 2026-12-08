@@ -1,0 +1,19 @@
+[package]
+name = "island-lyrics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+island-core = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+# Windows-only, so `default-tls` means SChannel: no bundled root store, no C
+# toolchain to build, and the system certificate store is honoured.
+reqwest = { version = "0.13", default-features = false, features = [
+    "blocking",
+    "default-tls",
+    "gzip",
+    "json",
+    "query",
+] }

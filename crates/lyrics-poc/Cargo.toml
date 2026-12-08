@@ -1,0 +1,13 @@
+[package]
+name = "lyrics-poc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+island-core = { workspace = true }
+island-lyrics = { workspace = true }
+island-win = { workspace = true }
+anyhow = { workspace = true }
+crossterm = "0.29"
