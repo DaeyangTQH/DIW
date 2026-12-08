@@ -1,54 +1,54 @@
 # DIW
 
-Dynamic Island nhẹ cho Windows: theo dõi nhạc đang phát, lời đồng bộ, Focus timer và lịch sử clipboard trong một notch nhỏ ở mép trên màn hình.
+A lightweight Dynamic Island for Windows: now playing, synced lyrics, a focus timer, and clipboard history in a small notch at the top of the screen.
 
-## Tính năng
+## Features
 
-- **Media** — đọc Now Playing qua GSMTC (Spotify, Chrome, YouTube Music…), play/pause/prev/next, tua trên thanh tiến độ, chỉnh âm lượng hệ thống
-- **Lời bài hát** — tìm lời đồng bộ (LRCLIB và các nguồn khác), highlight dòng đang hát, chọn bản lời khác
-- **Focus** — Pomodoro / timer nhanh, tùy chọn tiếng chuông khi hết phiên
-- **Clipboard** — lịch sử copy gần đây (text, link, ảnh), giữ trong RAM
-- **UI** — pill nhỏ khi nghỉ, hover để mở; màu theo artwork; tray icon trong Hidden icons; không hiện trên taskbar
+- **Media** — reads Now Playing via GSMTC (Spotify, Chrome, YouTube Music, and more), play/pause/prev/next, scrub the progress bar, adjust system volume
+- **Lyrics** — fetches synced lyrics (LRCLIB and other providers), highlights the current line, lets you pick another lyric version
+- **Focus** — quick Pomodoro-style timer with an optional end chime
+- **Clipboard** — recent copies (text, links, images) kept in memory
+- **UI** — compact idle pill, hover to expand; colors follow album art; tray icon stays in Hidden icons; no taskbar button
 
-## Yêu cầu
+## Requirements
 
 - Windows 10/11
-- [Rust](https://rustup.rs/) (để build từ source)
+- [Rust](https://rustup.rs/) (to build from source)
 
-## Chạy từ source
+## Run from source
 
 ```bash
 cargo run
 ```
 
-Bản release:
+Release build:
 
 ```bash
 cargo build --release
 # binary: target/release/diw.exe
 ```
 
-## Dùng nhanh
+## Quick start
 
-1. Bật nhạc trên một app hỗ trợ SMTC
-2. Notch hiện ở giữa mép trên — hover để mở Media / Focus / Clip
-3. Bấm nút quote để mở cột lời; kéo thanh tiến độ để tua
-4. Icon DIW nằm trong khu vực **Hidden icons** trên khay hệ thống; menu có mục **Thoát**
+1. Play music in an SMTC-capable app
+2. The notch appears at the top center — hover to open Media / Focus / Clip
+3. Use the quote button for lyrics; drag the progress bar to seek
+4. Find **DIW** under system tray **Hidden icons**; the menu includes **Quit** (`Thoát`)
 
-## Kiến trúc ngắn
+## Architecture
 
-| Phần | Công nghệ |
-|------|-----------|
-| Shell | Tauri 2 + WebView tĩnh (`ui/`) |
+| Layer | Stack |
+|-------|--------|
+| Shell | Tauri 2 + static WebView (`ui/`) |
 | Media / tray / volume / wave | Rust + WinRT / WASAPI |
 | Lyrics | HTTP providers (LRCLIB, …) |
 
-## Ghi chú
+## Notes
 
-- Clipboard history không lưu mật khẩu được Windows đánh dấu private
-- `_ref/` (nếu có trên máy local) là tài liệu tham khảo, không nằm trong repo
-- Không commit `.env`, key hay credential
+- Clipboard history skips Windows-marked private content (e.g. password managers)
+- Local `_ref/` checkouts are reference-only and are not in this repository
+- Do not commit `.env`, keys, or credentials
 
-## Giấy phép
+## License
 
-Mã nguồn DIW trong repo này — dùng / sửa tùy bạn. Không sao chép nguyên mã các dự án GPL tham khảo.
+DIW source in this repository — use and modify as you like. Do not copy GPL reference projects wholesale into this tree.
